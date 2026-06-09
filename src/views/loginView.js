@@ -1,8 +1,51 @@
-import { loginController } from "@/controllers/login.controller";
+/*
+|--------------------------------------------------------------------------
+| Importaciones
+|--------------------------------------------------------------------------
+| Sidebar: menú lateral de navegación.
+| getSession: obtiene los datos del usuario autenticado.
+| homeController: contiene toda la lógica de la pantalla Home.
+|--------------------------------------------------------------------------
+*/
+import Sidebar from "@/components/Sidebar";
+import { getSession } from "@/utils";
+import { homeController } from "@/controllers/home.controller";
 
-export default function loginView() {
+/*
+|--------------------------------------------------------------------------
+| homeView()
+|--------------------------------------------------------------------------
+| Vista principal después del login.
+|
+| Responsabilidades:
+| - Mostrar información del usuario.
+| - Mostrar opciones según el rol.
+| - Mostrar formulario de reservas para usuarios.
+| - Mostrar listado de reservas.
+|--------------------------------------------------------------------------
+*/
+export default function homeView() {
+
+  /*
+  --------------------------------------------------------------------------
+  | Obtiene la sesión actual del usuario.
+  --------------------------------------------------------------------------
+  */
+  const user = getSession();
+
+  /*
+  --------------------------------------------------------------------------
+  | Ejecuta el controlador una vez que la vista ya fue renderizada.
+  |
+  | El controlador será responsable de:
+  | - Cargar reservas.
+  | - Cargar workspaces.
+  | - Registrar eventos.
+  | - Crear, editar o eliminar reservas.
+  --------------------------------------------------------------------------
+  */
   setTimeout(() => {
-    loginController();
+    homeController();
   });
 
   return `
